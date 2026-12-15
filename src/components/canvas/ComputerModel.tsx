@@ -4,6 +4,7 @@ import type { GLTF } from 'three-stdlib'
 import type { JSX } from 'react/jsx-runtime'
 import { useMemo } from 'react'
 import { createToonStyle } from './toonStyle'
+import { CrtScreenMaterial } from './CrtScreenMaterial'
 
 const SCREEN_IMAGE = '/imgs/background_pc.jpeg'
 
@@ -62,9 +63,9 @@ export function ComputerModel(props: JSX.IntrinsicElements['group']) {
                 material={outline} 
             />
             
-            {/* Sin luces (meshBasicMaterial): la pantalla emite su propia imagen. */}
+            {/* Sin luces (shader propio): la pantalla emite su propia imagen, con efecto de monitor de tubo. */}
             <mesh geometry={screenGeometry}>
-                <meshBasicMaterial map={screenTexture} />
+                <CrtScreenMaterial map={screenTexture} />
             </mesh>
             <mesh
                 castShadow

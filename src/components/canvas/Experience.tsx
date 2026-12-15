@@ -2,18 +2,16 @@ import { EffectComposer, Outline, Selection, ToneMapping } from '@react-three/po
 import { ToneMappingMode } from 'postprocessing'
 import { BluePrintModel } from './BluePrintModel'
 import { BookModel } from './BookModel'
-import { Chips1Model } from './Chips1Model'
 import { BulletinModel } from './BulletinModel'
 import { CameraRig } from './CameraRig'
 import { ComputerModel } from './ComputerModel'
-import { DESKTOP_TOP_Y } from './DesktopModel'
+import { BACK_Z, DESK_MAT_HEIGHT, DESKTOP_TOP_Y, FRONT_Z } from './deskLayout'
+import { DeskPhysics } from './DeskPhysics'
 import { DesktopModelv2 } from './DesktopModelv2'
 import { DeskMatModel } from './DeskMatModel'
-import { EstornilladorModel } from './EstornilladorModel'
 import { Interactive } from './Interactive'
 import { LamparaModel } from './LamparaModel'
 import { LaptopModel } from './LaptopModel'
-import { MultimeterModel } from './MultimeterModel'
 import { PeripheralModel } from './PeripheralModel'
 import { RepisaModel } from './RepisaModel'
 import { RoomModel } from './RoomModel'
@@ -28,23 +26,6 @@ import { Cactus1Model } from './Cactus1Model'
 import { Cactus2Model } from './Cactus2Model'
 import { Books1Model } from './Books1Model'
 import { Books2Model } from './Books2Model'
-
-// La cubierta del escritorio va de z=-0.41 (pared) a z=0.41 (borde frontal).
-// Z de la fila trasera del escritorio (hacia la pared).
-const BACK_Z = -0.15
-// Z de la fila delantera (periféricos y objetos sueltos).
-const FRONT_Z = 0.2
-// Chips NE555 sueltos entre la repisita del VHS y la alfombrilla (que empieza en x=-0.45): [x, z, giro en Y].
-const CHIPS: [number, number, number][] = [
-  [-0.62, 0.02, 0.3],
-  [-0.56, 0.06, -0.8],
-  [-0.5, 0.01, 1.2],
-  [-0.49, 0.08, 0.1],
-  [-0.6, 0.09, -0.4],
-]
-// Grosor de la alfombrilla del escritorio (los periféricos se apoyan encima).
-const DESK_MAT_HEIGHT = 0.004
-
 
 export function Experience() {
   return (
@@ -88,13 +69,8 @@ export function Experience() {
         </Interactive>
         {/* Vapor saliendo del café (la boca del vaso está a 0.177). Fuera del <Interactive> para que el borde del hover no lo marque. */}
         <SteamEffect position={[-0.9, 0.17, FRONT_Z]} />
-        {/* Herramientas sueltas (donde la referencia tiene el cuaderno), un poco giradas para que no se vean alineadas. */}
-        {/* Fuera de la alfombrilla (x < -0.45); el destornillador más girado para que no la invada. */}
-        <MultimeterModel position={[-0.75, 0, 0.3]} rotation={[0, -0.5, 0]} scale={1.1} />
-        <EstornilladorModel position={[-0.57, 0, 0.27]} rotation={[0, 1.2, 0]} scale={1.3} />
-        {CHIPS.map(([x, z, rotY]) => (
-          <Chips1Model key={`${x},${z}`} position={[x, 0, z]} rotation={[0, rotY, 0]} scale={3} />
-        ))}
+        {/* Destornillador, multímetro y chips con físicas: al hacer click el destornillador gira sobre sí mismo y barre los chips. */}
+        <DeskPhysics />
         {/* Alfombrilla bajo los periféricos (0.9 x 0.38, 4 mm de grosor). */}
         <DeskMatModel position={[0, 0, FRONT_Z]} />
         {/* Joystick + teclado + ratón (~0.51 m de ancho), centrados bajo la PC; elevados sobre la alfombrilla. */}

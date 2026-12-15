@@ -13,7 +13,7 @@ export function DownloadSection() {
           <p>{doc.description}</p>
           {/* `download` hace que el navegador guarde el archivo en vez de abrirlo. */}
           <a className="download-button" href={doc.file} download>
-            Descargar
+            Descargar CV
           </a>
         </li>
       ))}

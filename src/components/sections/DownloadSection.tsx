@@ -1,8 +1,6 @@
 // Los archivos van en public/docs/ y se referencian desde la raíz (public/docs/cv.pdf → '/docs/cv.pdf').
-// TODO: agrega tus archivos reales en public/docs/ y ajusta esta lista.
 const DOWNLOADS = [
   { name: 'Curriculum Vitae', description: 'Mi CV actualizado en español.', file: '/docs/cv.pdf', format: 'PDF' },
-  { name: 'Resume (English)', description: 'English version of my resume.', file: '/docs/resume-en.pdf', format: 'PDF' },
 ]
 
 export function DownloadSection() {

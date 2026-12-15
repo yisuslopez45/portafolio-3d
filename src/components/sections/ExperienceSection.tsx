@@ -1,7 +1,17 @@
-// TODO: reemplaza estos trabajos de ejemplo por tu experiencia real.
 const EXPERIENCE = [
-  { role: 'Cargo actual', company: 'Empresa', period: '2024 — Actualidad', description: 'Qué haces y qué lograste.' },
-  { role: 'Cargo anterior', company: 'Empresa', period: '2022 — 2024', description: 'Qué hacías y qué lograste.' },
+  {
+    role: 'Desarrollador Frontend / Backend',
+    company: 'IPS Domiciliaria S.A.S',
+    period: 'Ene 2023 — Actualidad',
+    description:
+      'Apps web con Vue.js a partir de diseños de Figma, APIs con Laravel y despliegue de apps móviles en Play Store y App Store con funciones nativas y formularios offline.',
+  },
+  {
+    role: 'Desarrollador Full Stack',
+    company: 'Hewtec S.A.S',
+    period: 'Feb 2022 — Ene 2023',
+    description: 'Interfaces en React con gráficas interactivas para la toma de decisiones y APIs con Express (Node.js).',
+  },
 ]
 
 export function ExperienceSection() {
